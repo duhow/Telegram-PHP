@@ -752,7 +752,10 @@ class Sender {
 		curl_setopt($handle, CURLOPT_CONNECTTIMEOUT, 5);
 		curl_setopt($handle, CURLOPT_TIMEOUT, 60);
 		if($this->use_internal_resolver){
+			// Verified 2026-12-22: 149.154.166.110 is the current api.telegram.org
+			// https://core.telegram.org/resources/cidr.txt
 			$apihosts = [
+			    "149.154.166.110",
 			    "149.154.167.220"
 			];
 
